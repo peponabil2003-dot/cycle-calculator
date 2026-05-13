@@ -8,255 +8,83 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>حاسبة السايكل — 3 مراحل</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, 'Helvetica Neue', sans-serif;
+    background: #0b1120;
+    color: #cdd6e4;
+    min-height: 100vh;
+    padding: 16px 12px 40px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header { text-align: center; margin-bottom: 18px; padding-top: 10px; }
+  header h1 { font-size: 20px; font-weight: 700; color: #fff; }
+  header p { font-size: 11px; color: #7a8ba8; margin-top: 2px; }
 
-- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-:root {
-–bg: #0a0f1a;
-–card: #131b2e;
-–border: #1e2d4a;
-–text: #d4dced;
-–muted: #6b7fa3;
-–accent: #00e5a0;
-–blue: #3b8bff;
-–orange: #ff9f43;
-–green: #00e5a0;
-–red: #ff5c72;
-–purple: #a78bfa;
-–yellow: #ffd93d;
-}
-
-body {
-font-family: ‘IBM Plex Sans Arabic’, sans-serif;
-background: var(–bg);
-color: var(–text);
-min-height: 100vh;
-padding: 16px 12px 40px;
-font-size: 14px;
-line-height: 1.5;
-}
-
-.mono { font-family: ‘JetBrains Mono’, monospace; }
-
-header {
-text-align: center;
-margin-bottom: 20px;
-padding: 16px 0 0;
-}
-header h1 {
-font-size: 20px;
-font-weight: 700;
-color: #fff;
-margin-bottom: 2px;
-}
-header p {
-font-size: 11px;
-color: var(–muted);
-}
-
-.inputs {
-display: flex;
-gap: 10px;
-margin-bottom: 10px;
-}
-.input-group {
-flex: 1;
-position: relative;
-}
-.input-group label {
-display: block;
-font-size: 10px;
-color: var(–muted);
-margin-bottom: 4px;
-font-weight: 600;
-letter-spacing: 0.3px;
-}
+.inputs { display: flex; gap: 10px; margin-bottom: 10px; }
+.input-group { flex: 1; }
+.input-group label { display: block; font-size: 11px; color: #7a8ba8; margin-bottom: 4px; font-weight: 600; }
 .input-group input {
-width: 100%;
-padding: 12px 10px;
-border-radius: 10px;
-border: 1px solid var(–border);
-background: var(–card);
-color: #fff;
-font-size: 16px;
-font-family: ‘JetBrains Mono’, monospace;
-font-weight: 500;
-outline: none;
-transition: border-color 0.2s;
+width: 100%; padding: 12px 10px; border-radius: 10px;
+border: 1.5px solid #263354; background: #141e33; color: #fff;
+font-size: 16px; font-weight: 600; outline: none;
 }
-.input-group input:focus { border-color: var(–accent); }
+.input-group input:focus { border-color: #4f9cf7; }
 
-.info-row {
-display: flex;
-gap: 8px;
-margin-bottom: 16px;
-font-size: 11px;
-}
-.info-chip {
-flex: 1;
-background: var(–card);
-border: 1px solid var(–border);
-border-radius: 8px;
-padding: 7px 10px;
-text-align: center;
-}
-.info-chip .label { color: var(–muted); font-size: 10px; }
-.info-chip .val { font-weight: 700; color: var(–purple); }
-.info-chip .val.y { color: var(–yellow); }
+.info-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.info-chip { flex: 1; background: #141e33; border: 1px solid #263354; border-radius: 8px; padding: 7px; text-align: center; font-size: 11px; }
+.info-chip .lb { color: #7a8ba8; font-size: 10px; }
+.info-chip .vl { font-weight: 700; color: #b8a0ff; }
+.info-chip .vl.yl { color: #f0c040; }
 
-.alert {
-border-radius: 8px;
-padding: 10px 12px;
-margin-bottom: 14px;
-font-size: 11px;
-line-height: 1.6;
-}
-.alert.warn { background: #2a1215; border: 1px solid #ff5c7244; color: #ffb3be; }
-.alert.info { background: #0d1f3c; border: 1px solid #3b8bff44; color: #93c5fd; }
+.alert { border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 11px; line-height: 1.6; }
+.alert.warn { background: #2a1520; border: 1px solid #ff5c7244; color: #ffb3be; }
+.alert.info { background: #0d1d38; border: 1px solid #4f9cf744; color: #a0c4ff; }
 
-.metrics {
-display: flex;
-gap: 6px;
-margin-bottom: 16px;
-flex-wrap: wrap;
-}
-.metric {
-flex: 1 1 70px;
-text-align: center;
-border-radius: 10px;
-padding: 10px 4px;
-min-width: 70px;
-}
-.metric .label { font-size: 9px; opacity: 0.7; letter-spacing: 0.3px; }
-.metric .val { font-size: 22px; font-weight: 700; margin-top: 2px; }
-.metric.purple { background: #1a1040; color: var(–purple); }
-.metric.green { background: #0a2419; color: var(–green); }
-.metric.teal { background: #0a2429; color: var(–accent); border: 1px solid var(–accent); }
-.metric.neutral { background: var(–card); color: #fff; border: 1px solid var(–border); }
+.metrics { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.mt { flex: 1 1 70px; text-align: center; border-radius: 10px; padding: 10px 4px; min-width: 70px; }
+.mt .lb { font-size: 9px; opacity: 0.8; }
+.mt .vl { font-size: 22px; font-weight: 700; margin-top: 2px; }
+.mt.purple { background: #1e1245; color: #b8a0ff; }
+.mt.green { background: #0c2a1a; color: #3ddc84; }
+.mt.teal { background: #0c2a28; color: #40e0d0; border: 1px solid #40e0d066; }
+.mt.neutral { background: #141e33; color: #fff; border: 1px solid #263354; }
 
-.phases {
-display: flex;
-gap: 4px;
-margin-bottom: 6px;
-}
-.phase-card {
-flex: 1;
-border-radius: 8px;
-padding: 8px 4px;
-text-align: center;
-}
-.phase-card .ph { font-size: 9px; font-weight: 700; }
-.phase-card .days { font-size: 18px; font-weight: 700; }
-.phase-card .sub { font-size: 9px; color: var(–muted); }
-.p1 { background: #0d1f3c; color: var(–blue); border: 1px solid #3b8bff33; }
-.p2 { background: #2a1a05; color: var(–orange); border: 1px solid #ff9f4333; }
-.p3 { background: #0a2419; color: var(–green); border: 1px solid #00e5a033; }
+.phases { display: flex; gap: 4px; margin-bottom: 6px; }
+.ph-card { flex: 1; border-radius: 8px; padding: 8px 4px; text-align: center; }
+.ph-card .nm { font-size: 9px; font-weight: 700; }
+.ph-card .dy { font-size: 18px; font-weight: 700; }
+.ph-card .sb { font-size: 9px; color: #7a8ba8; }
+.ph1 { background: #101e3a; color: #4f9cf7; border: 1px solid #4f9cf733; }
+.ph2 { background: #2a1e0a; color: #f0a030; border: 1px solid #f0a03033; }
+.ph3 { background: #0c2a1a; color: #3ddc84; border: 1px solid #3ddc8433; }
 
-.timeline {
-display: flex;
-height: 16px;
-border-radius: 8px;
-overflow: hidden;
-margin-bottom: 16px;
-border: 1px solid var(–border);
-}
-.timeline div {
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 9px;
-font-weight: 700;
-color: #fff;
-}
-.timeline .t1 { background: var(–blue); }
-.timeline .t2 { background: var(–orange); }
-.timeline .t3 { background: var(–green); }
+.tl { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; border: 1px solid #263354; }
+.tl div { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; }
+.tl .c1 { background: #4f9cf7; }
+.tl .c2 { background: #f0a030; }
+.tl .c3 { background: #3ddc84; }
 
-.card {
-background: var(–card);
-border: 1px solid var(–border);
-border-radius: 12px;
-padding: 12px;
-margin-bottom: 14px;
-}
-.card h3 {
-font-size: 12px;
-font-weight: 700;
-color: var(–muted);
-margin-bottom: 8px;
-}
+.card { background: #141e33; border: 1px solid #263354; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+.card h3 { font-size: 12px; font-weight: 700; color: #7a8ba8; margin-bottom: 8px; }
 
-.table-wrap {
-overflow-x: auto;
-max-height: 340px;
-overflow-y: auto;
--webkit-overflow-scrolling: touch;
-}
-table {
-width: 100%;
-border-collapse: collapse;
-font-size: 10px;
-min-width: 420px;
-}
+.tw { overflow-x: auto; max-height: 340px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 10px; min-width: 420px; }
 thead { position: sticky; top: 0; z-index: 1; }
-th {
-padding: 6px 3px;
-text-align: center;
-color: var(–muted);
-font-weight: 600;
-font-size: 9px;
-background: var(–card);
-border-bottom: 1px solid var(–border);
-}
-td {
-padding: 5px 3px;
-text-align: center;
-border-bottom: 1px solid #0a0f1a44;
-}
-.phase-badge {
-display: inline-block;
-padding: 1px 6px;
-border-radius: 4px;
-font-size: 8px;
-font-weight: 700;
-}
-.badge1 { background: #3b8bff33; color: var(–blue); }
-.badge2 { background: #ff9f4333; color: var(–orange); }
-.badge3 { background: #00e5a033; color: var(–green); }
+th { padding: 6px 3px; text-align: center; color: #7a8ba8; font-weight: 600; font-size: 9px; background: #141e33; border-bottom: 1px solid #263354; }
+td { padding: 5px 3px; text-align: center; border-bottom: 1px solid #0b112033; }
+.bg { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 8px; font-weight: 700; }
+.b1 { background: #4f9cf733; color: #4f9cf7; }
+.b2 { background: #f0a03033; color: #f0a030; }
+.b3 { background: #3ddc8433; color: #3ddc84; }
 
-.show-btn {
-display: block;
-width: 100%;
-padding: 8px;
-margin-top: 6px;
-background: none;
-border: 1px solid var(–border);
-border-radius: 8px;
-color: var(–purple);
-font-size: 11px;
-font-family: inherit;
-cursor: pointer;
-}
+.sbtn { display: block; width: 100%; padding: 8px; margin-top: 6px; background: none; border: 1px solid #263354; border-radius: 8px; color: #b8a0ff; font-size: 11px; font-family: inherit; cursor: pointer; }
 
-.profit-card {
-background: linear-gradient(135deg, #0a2419, #0d1f3c);
-border: 1px solid var(–accent);
-border-radius: 12px;
-padding: 14px;
-}
-.profit-card h3 { color: var(–accent); }
-.profit-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
-.profit-total {
-border-top: 1px solid #00e5a044;
-margin-top: 8px;
-padding-top: 8px;
-font-size: 18px;
-font-weight: 700;
-color: var(–accent);
-}
-
-.sep-row { background: var(–bg); color: var(–muted); font-size: 9px; }
+.pcard { background: linear-gradient(135deg, #0c2a1a, #0d1d38); border: 1px solid #40e0d0; border-radius: 12px; padding: 14px; }
+.pcard h3 { color: #40e0d0; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+.pr { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+.pt { border-top: 1px solid #40e0d044; margin-top: 8px; padding-top: 8px; font-size: 18px; font-weight: 700; color: #40e0d0; }
 </style>
 
 </head>
@@ -267,7 +95,22 @@ color: var(–accent);
   <p>استراتيجية 3 مراحل — 4M ثم 1M ثم 1M</p>
 </header>
 
-<div id="app"></div>
+<!-- Inputs stay outside render area so keyboard doesn't close -->
+
+<div class="inputs">
+  <div class="input-group">
+    <label>💰 رأس المال ($)</label>
+    <input type="number" id="capInput" value="15000" inputmode="numeric">
+  </div>
+  <div class="input-group">
+    <label>🎤 عدد المذيعين</label>
+    <input type="number" id="numInput" value="161" inputmode="numeric" min="1">
+  </div>
+</div>
+
+<!-- Only this part re-renders -->
+
+<div id="results"></div>
 
 <script>
 const P = {
@@ -282,190 +125,108 @@ const NET_TOTAL = NET4 + NET1 * 2;
 const BASIC_NET = P.basicSalary * (1 - P.fee) - P.overhead;
 
 function getMax(cap) {
-  const c = Math.floor(cap * P.topUpRate);
+  var c = Math.floor(cap * P.topUpRate);
   return c < P.target ? 0 : Math.floor((c - P.target) / NET_TOTAL) + 1;
 }
-
 function getMinCap(n) {
   return n <= 1 ? Math.ceil(P.target / P.topUpRate) : Math.ceil(((n - 1) * NET_TOTAL + P.target) / P.topUpRate);
 }
 
 function simulate(capUSD, targetB) {
-  const totalCoins = Math.floor(capUSD * P.topUpRate);
-  const maxP = getMax(capUSD);
-  const bTarget = Math.min(targetB, maxP);
-  let coins = totalCoins, w1 = 0, w2 = 0, done = 0, started = 0, phase = 1;
-  const days = [];
-
-  for (let d = 1; d <= 500; d++) {
-    let ds = 0, da = 0, dc = 0, gifted = 0, ret = 0, cp = phase;
-
+  var totalCoins = Math.floor(capUSD * P.topUpRate);
+  var maxP = getMax(capUSD);
+  var bTarget = Math.min(targetB, maxP);
+  var coins = totalCoins, w1 = 0, w2 = 0, done = 0, started = 0, phase = 1;
+  var days = [];
+  for (var d = 1; d <= 500; d++) {
+    var ds = 0, da = 0, dc = 0, gifted = 0, ret = 0, cp = phase;
     if (phase === 1) {
-      const n = Math.min(Math.floor(coins / 4000000), bTarget - started);
-      if (n > 0) { const s = n * 4000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w1 += n; started += n; ds = n; }
+      var n = Math.min(Math.floor(coins / 4000000), bTarget - started);
+      if (n > 0) { var s = n * 4000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w1 += n; started += n; ds = n; }
       if (started >= bTarget || coins < 4000000) phase = 2;
     } else if (phase === 2) {
-      const n = Math.min(Math.floor(coins / 1000000), w1);
-      if (n > 0) { const s = n * 1000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w1 -= n; w2 += n; da = n; }
+      var n = Math.min(Math.floor(coins / 1000000), w1);
+      if (n > 0) { var s = n * 1000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w1 -= n; w2 += n; da = n; }
       if (w1 === 0) phase = 3;
     } else {
-      const n = Math.min(Math.floor(coins / 1000000), w2);
-      if (n > 0) { const s = n * 1000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w2 -= n; done += n; dc = n; }
+      var n = Math.min(Math.floor(coins / 1000000), w2);
+      if (n > 0) { var s = n * 1000000, r = Math.round(s * P.returnRate); coins = coins - s + r; gifted = s; ret = r; w2 -= n; done += n; dc = n; }
     }
-
-    days.push({ d, p: cp, ds, da, dc, started, done, w1, w2, gifted, ret, coins: Math.round(coins), coinsM: (coins / 1e6).toFixed(2) });
+    days.push({ d:d, p:cp, ds:ds, da:da, dc:dc, started:started, done:done, w1:w1, w2:w2, gifted:gifted, ret:ret, coins:Math.round(coins), coinsM:(coins/1e6).toFixed(2) });
     if (done >= bTarget || (ds === 0 && da === 0 && dc === 0)) break;
   }
-
-  const rc = Math.round(coins), rv = Math.round(rc / P.topUpRate);
-  const bp = Math.round(done * BASIC_NET);
-  return {
-    totalCoins, bTarget, maxP, done, days, totalDays: days.length,
-    p1: days.filter(x => x.p === 1).length, p2: days.filter(x => x.p === 2).length, p3: days.filter(x => x.p === 3).length,
-    rc, rv, bp, profit: Math.round(bp + rv - capUSD),
-  };
+  var rc = Math.round(coins), rv = Math.round(rc / P.topUpRate), bp = Math.round(done * BASIC_NET);
+  return { totalCoins:totalCoins, bTarget:bTarget, maxP:maxP, done:done, days:days, totalDays:days.length,
+    p1:days.filter(function(x){return x.p===1}).length, p2:days.filter(function(x){return x.p===2}).length, p3:days.filter(function(x){return x.p===3}).length,
+    rc:rc, rv:rv, bp:bp, profit:Math.round(bp + rv - capUSD) };
 }
 
 function fmt(n) { return n.toLocaleString('en-US'); }
 function usd(n) { return '$' + fmt(Math.round(n)); }
 function fM(n) { return (n / 1e6).toFixed(1) + 'M'; }
 
-let state = { capital: 15000, num: 161, showAll: false };
+var showAll = false;
+var pColors = ['','#4f9cf7','#f0a030','#3ddc84'];
 
 function render() {
-  const { capital, num, showAll } = state;
-  const maxB = getMax(capital);
-  const minCap = getMinCap(num);
-  const sim = simulate(capital, num);
-  const excess = capital > minCap && num <= maxB;
+  var capital = Number(document.getElementById('capInput').value) || 0;
+  var num = Math.max(1, Number(document.getElementById('numInput').value) || 1);
+  var maxB = getMax(capital);
+  var minCap = getMinCap(num);
+  var sim = simulate(capital, num);
+  var excess = capital > minCap && num <= maxB;
 
-  const pColors = { 1: '#3b8bff', 2: '#ff9f43', 3: '#00e5a0' };
-  const pLabels = { 1: 'دعم 4M', 2: 'تقديم 1M', 3: 'تارجيت 1M' };
-
-  let visibleDays;
+  var visibleDays;
   if (showAll) {
     visibleDays = sim.days;
   } else {
-    const p1 = sim.days.filter(x => x.p === 1);
-    const p2 = sim.days.filter(x => x.p === 2);
-    const p3 = sim.days.filter(x => x.p === 3);
-    const pick = (a, n) => {
+    var p1 = sim.days.filter(function(x){return x.p===1});
+    var p2 = sim.days.filter(function(x){return x.p===2});
+    var p3 = sim.days.filter(function(x){return x.p===3});
+    function pick(a, n) {
       if (a.length <= n) return a;
-      const h = Math.ceil(n / 2), t = Math.floor(n / 2);
-      return [...a.slice(0, h), { sep: true, label: '... ' + (a.length - n) + ' يوم ...' }, ...a.slice(-t)];
-    };
-    visibleDays = [...pick(p1, 4), ...pick(p2, 3), ...pick(p3, 3)];
-  }
-
-  let dayRows = '';
-  for (const d of visibleDays) {
-    if (d.sep) {
-      dayRows += '<tr class="sep-row"><td colspan="7" style="padding:4px;text-align:center">' + d.label + '</td></tr>';
-      continue;
+      var h = Math.ceil(n/2), t = Math.floor(n/2);
+      var r = a.slice(0, h);
+      r.push({ sep:true, label:'... ' + (a.length - n) + ' يوم ...' });
+      return r.concat(a.slice(-t));
     }
-    const action = d.ds > 0 ? '+' + d.ds + ' جديد' : d.da > 0 ? d.da + ' قدّم' : d.dc + ' خلّص';
-    const status = d.p === 1 ? d.started + '/' + sim.bTarget : d.p === 2 ? 'باقي ' + d.w1 : '✅ ' + d.done + '/' + sim.bTarget;
-    const badgeCls = d.p === 1 ? 'badge1' : d.p === 2 ? 'badge2' : 'badge3';
-    const actionColor = pColors[d.p];
-    const bg = d.dc > 0 ? 'background:#0a241922' : '';
-    dayRows += '<tr style="' + bg + '">' +
-      '<td style="font-weight:600">' + d.d + '</td>' +
-      '<td><span class="phase-badge ' + badgeCls + '">' + d.p + '</span></td>' +
-      '<td style="font-weight:700;color:' + actionColor + '">' + action + '</td>' +
-      '<td style="color:#6b7fa3;font-size:9px">' + status + '</td>' +
-      '<td style="color:#ff5c72;font-size:9px">-' + fM(d.gifted) + '</td>' +
-      '<td style="color:#00e5a0;font-size:9px">+' + fM(d.ret) + '</td>' +
-      '<td class="mono" style="font-size:9px">' + d.coinsM + 'M</td>' +
-      '</tr>';
+    visibleDays = pick(p1,4).concat(pick(p2,3)).concat(pick(p3,3));
   }
 
-  const pct1 = sim.totalDays > 0 ? (sim.p1 / sim.totalDays * 100) : 33;
-  const pct2 = sim.totalDays > 0 ? (sim.p2 / sim.totalDays * 100) : 33;
-  const pct3 = sim.totalDays > 0 ? (sim.p3 / sim.totalDays * 100) : 33;
+  var rows = '';
+  for (var i = 0; i < visibleDays.length; i++) {
+    var d = visibleDays[i];
+    if (d.sep) { rows += '<tr><td colspan="7" style="padding:4px;text-align:center;color:#7a8ba8;font-size:9px;background:#0b1120">' + d.label + '</td></tr>'; continue; }
+    var action = d.ds > 0 ? '+'+d.ds+' جديد' : d.da > 0 ? d.da+' قدّم' : d.dc+' خلّص';
+    var status = d.p===1 ? d.started+'/'+sim.bTarget : d.p===2 ? 'باقي '+d.w1 : '✅ '+d.done+'/'+sim.bTarget;
+    var bc = d.p===1?'b1':d.p===2?'b2':'b3';
+    var ac = pColors[d.p];
+    var bg = d.dc > 0 ? 'background:#0c2a1a22' : '';
+    rows += '<tr style="'+bg+'"><td style="font-weight:600">'+d.d+'</td><td><span class="bg '+bc+'">'+d.p+'</span></td><td style="font-weight:700;color:'+ac+'">'+action+'</td><td style="color:#7a8ba8;font-size:9px">'+status+'</td><td style="color:#ff6b7f;font-size:9px">-'+fM(d.gifted)+'</td><td style="color:#3ddc84;font-size:9px">+'+fM(d.ret)+'</td><td style="font-size:9px">'+d.coinsM+'M</td></tr>';
+  }
 
-  const alertHtml = num > maxB
-    ? '<div class="alert warn">⚠️ رأس المال مش كافي لـ ' + num + ' مذيع. الحد الأقصى <strong>' + maxB + '</strong>. هيتم حساب ' + maxB + '.</div>'
-    : excess
-    ? '<div class="alert info">💡 فائض <strong>' + usd(capital - minCap) + '</strong> — بيسرّع المراحل الـ 3</div>'
-    : '';
+  var pct1 = sim.totalDays > 0 ? (sim.p1/sim.totalDays*100) : 33;
+  var pct2 = sim.totalDays > 0 ? (sim.p2/sim.totalDays*100) : 33;
+  var pct3 = sim.totalDays > 0 ? (sim.p3/sim.totalDays*100) : 33;
 
-  document.getElementById('app').innerHTML = `
-    <div class="inputs">
-      <div class="input-group">
-        <label>💰 رأس المال ($)</label>
-        <input type="number" id="capInput" value="${capital}" inputmode="numeric">
-      </div>
-      <div class="input-group">
-        <label>🎤 عدد المذيعين</label>
-        <input type="number" id="numInput" value="${num}" inputmode="numeric" min="1">
-      </div>
-    </div>
+  var alertHtml = num > maxB
+    ? '<div class="alert warn">⚠️ رأس المال مش كافي لـ '+num+' مذيع. الحد الأقصى <strong>'+maxB+'</strong>.</div>'
+    : excess ? '<div class="alert info">💡 فائض <strong>'+usd(capital - minCap)+'</strong> — بيسرّع المراحل الـ 3</div>' : '';
 
-    <div class="info-row">
-      <div class="info-chip"><span class="label">أقصى عدد</span><br><span class="val">${maxB}</span></div>
-      <div class="info-chip"><span class="label">أقل رأس مال</span><br><span class="val y">${usd(minCap)}</span></div>
-    </div>
+  document.getElementById('results').innerHTML =
+    '<div class="info-row"><div class="info-chip"><span class="lb">أقصى عدد</span><br><span class="vl">'+maxB+'</span></div><div class="info-chip"><span class="lb">أقل رأس مال</span><br><span class="vl yl">'+usd(minCap)+'</span></div></div>'
+    + alertHtml
+    + '<div class="metrics"><div class="mt purple"><div class="lb">مذيعين</div><div class="vl">'+sim.done+'</div></div><div class="mt green"><div class="lb">الربح</div><div class="vl">'+usd(sim.profit)+'</div></div><div class="mt teal"><div class="lb">الأيام</div><div class="vl">'+sim.totalDays+'</div></div><div class="mt neutral"><div class="lb">ROI</div><div class="vl">'+(capital>0?Math.round(sim.profit/capital*100):0)+'%</div></div></div>'
+    + '<div class="phases"><div class="ph-card ph1"><div class="nm">M1: دعم 4M</div><div class="dy">'+sim.p1+' <span style="font-size:10px">يوم</span></div><div class="sb">'+sim.done+' × 4M</div></div><div class="ph-card ph2"><div class="nm">M2: تقديم 1M</div><div class="dy">'+sim.p2+' <span style="font-size:10px">يوم</span></div><div class="sb">'+sim.done+' × 1M</div></div><div class="ph-card ph3"><div class="nm">M3: تارجيت 1M</div><div class="dy">'+sim.p3+' <span style="font-size:10px">يوم</span></div><div class="sb">'+sim.done+' × 1M ✅</div></div></div>'
+    + '<div class="tl"><div class="c1" style="width:'+pct1+'%">'+sim.p1+'d</div><div class="c2" style="width:'+pct2+'%">'+sim.p2+'d</div><div class="c3" style="width:'+pct3+'%">'+sim.p3+'d</div></div>'
+    + '<div class="card"><h3>📅 يوم بيوم</h3><div class="tw"><table><thead><tr><th>يوم</th><th>M</th><th>العدد</th><th>الحالة</th><th>دعم</th><th>عائد</th><th>رصيد</th></tr></thead><tbody>'+rows+'</tbody></table></div><button class="sbtn" id="toggleBtn">'+(showAll?'اختصار':'عرض كل '+sim.totalDays+' يوم')+'</button></div>'
+    + '<div class="pcard"><h3>💰 تفصيل الربح</h3><div class="pr"><span>ربح الراتب</span><span style="color:#7defa0">'+sim.done+' × $'+BASIC_NET+' = <strong>'+usd(sim.bp)+'</strong></span></div><div class="pr"><span>كوينات متبقية</span><span style="color:#7defa0"><strong>'+usd(sim.rv)+'</strong></span></div><div class="pr"><span>رأس المال</span><span style="color:#ff6b7f"><strong>−'+usd(capital)+'</strong></span></div><div class="pt">'+usd(sim.profit)+' <span style="font-size:12px;color:#7a8ba8">صافي ربح</span> <span style="font-size:14px;color:#f0c040">('+( capital>0?Math.round(sim.profit/capital*100):0)+'% ROI)</span></div></div>';
 
-    ${alertHtml}
-
-    <div class="metrics">
-      <div class="metric purple"><div class="label">مذيعين</div><div class="val">${sim.done}</div></div>
-      <div class="metric green"><div class="label">الربح</div><div class="val">${usd(sim.profit)}</div></div>
-      <div class="metric teal"><div class="label">الأيام</div><div class="val">${sim.totalDays}</div></div>
-      <div class="metric neutral"><div class="label">ROI</div><div class="val">${capital > 0 ? Math.round(sim.profit / capital * 100) : 0}%</div></div>
-    </div>
-
-    <div class="phases">
-      <div class="phase-card p1">
-        <div class="ph">M1: ${pLabels[1]}</div>
-        <div class="days">${sim.p1} <span style="font-size:10px">يوم</span></div>
-        <div class="sub">${sim.done} × 4M</div>
-      </div>
-      <div class="phase-card p2">
-        <div class="ph">M2: ${pLabels[2]}</div>
-        <div class="days">${sim.p2} <span style="font-size:10px">يوم</span></div>
-        <div class="sub">${sim.done} × 1M</div>
-      </div>
-      <div class="phase-card p3">
-        <div class="ph">M3: ${pLabels[3]}</div>
-        <div class="days">${sim.p3} <span style="font-size:10px">يوم</span></div>
-        <div class="sub">${sim.done} × 1M ✅</div>
-      </div>
-    </div>
-
-    <div class="timeline">
-      <div class="t1" style="width:${pct1}%">${sim.p1}d</div>
-      <div class="t2" style="width:${pct2}%">${sim.p2}d</div>
-      <div class="t3" style="width:${pct3}%">${sim.p3}d</div>
-    </div>
-
-    <div class="card">
-      <h3>📅 يوم بيوم</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th>يوم</th><th>M</th><th>العدد</th><th>الحالة</th><th>دعم</th><th>عائد</th><th>رصيد</th>
-          </tr></thead>
-          <tbody>${dayRows}</tbody>
-        </table>
-      </div>
-      <button class="show-btn" id="toggleBtn">${showAll ? 'اختصار' : 'عرض كل ' + sim.totalDays + ' يوم'}</button>
-    </div>
-
-    <div class="profit-card">
-      <h3>💰 تفصيل الربح</h3>
-      <div class="profit-row"><span>ربح الراتب</span><span style="color:#86efac">${sim.done} × $${BASIC_NET} = <strong>${usd(sim.bp)}</strong></span></div>
-      <div class="profit-row"><span>كوينات متبقية</span><span style="color:#86efac"><strong>${usd(sim.rv)}</strong></span></div>
-      <div class="profit-row"><span>رأس المال</span><span style="color:#ff5c72"><strong>−${usd(capital)}</strong></span></div>
-      <div class="profit-total">${usd(sim.profit)} <span style="font-size:12px;color:#6b7fa3;margin-right:8px">صافي ربح</span> <span style="font-size:14px;color:#ffd93d">(${capital > 0 ? Math.round(sim.profit / capital * 100) : 0}% ROI)</span></div>
-    </div>
-  `;
-
-  document.getElementById('capInput').addEventListener('input', e => { state.capital = Number(e.target.value) || 0; render(); });
-  document.getElementById('numInput').addEventListener('input', e => { state.num = Math.max(1, Number(e.target.value) || 1); render(); });
-  document.getElementById('toggleBtn').addEventListener('click', () => { state.showAll = !state.showAll; render(); });
+  document.getElementById('toggleBtn').addEventListener('click', function() { showAll = !showAll; render(); });
 }
 
+document.getElementById('capInput').addEventListener('input', render);
+document.getElementById('numInput').addEventListener('input', render);
 render();
 </script>
 
